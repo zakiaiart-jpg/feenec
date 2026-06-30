@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fennec. — Agile. Intelligent. Fearless.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #FF6A00;
+      --dark: #1A1A1A;
+      --darker: #0d0d0d;
+      --gray: #7A7A7A;
+      --light: #F5F5F5;
+      --glow: rgba(255, 106, 0, 0.6);
+      --glow-soft: rgba(255, 106, 0, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--darker);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 18px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,106,0,0.15);
+      transition: all 0.3s;
+    }
+    nav.scrolled {
+      padding: 12px 60px;
+      border-bottom-color: rgba(255,106,0,0.4);
+      box-shadow: 0 4px 30px rgba(255,106,0,0.1);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo svg { width: 38px; height: 38px; filter: drop-shadow(0 0 8px var(--glow)); }
+    .nav-logo svg.feenec-mark {
+      color: var(--orange);
+      filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--glow-soft));
+      animation: logoGlow 2.6s ease-in-out infinite;
+    }
+    @keyframes logoGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--glow-soft)); }
+      50% { filter: drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 26px var(--glow-soft)); }
+    }
+    .nav-logo span {
+      font-size: 1.6rem; font-weight: 800; color: var(--light);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span em { color: var(--orange); font-style: normal; }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--gray); text-decoration: none; font-weight: 500;
+      font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--orange);
+      transition: width 0.3s; border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 10px 28px; background: var(--orange); color: #fff;
+      border: none; border-radius: 6px; font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 0 20px var(--glow); transition: all 0.3s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px var(--glow), 0 0 60px rgba(255,106,0,0.3);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 120px 60px 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(255,106,0,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,106,0,0.06) 0%, transparent 60%),
+        var(--darker);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,106,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,106,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 620px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,106,0,0.1); border: 1px solid rgba(255,106,0,0.3);
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--orange);
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -2px; margin-bottom: 10px;
+    }
+    .hero-title .brand { color: var(--orange); text-shadow: 0 0 40px var(--glow); }
+    .hero-title .dot { color: var(--orange); }
+    .hero-subtitle {
+      font-size: 1rem; color: var(--gray); letter-spacing: 4px;
+      text-transform: uppercase; margin-bottom: 28px; font-weight: 400;
+    }
+    .hero-desc {
+      font-size: 1.05rem; color: rgba(245,245,245,0.7); line-height: 1.8;
+      margin-bottom: 44px; max-width: 480px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 14px 36px; background: var(--orange); color: #fff;
+      border: none; border-radius: 8px; font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 1.5px;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 0 25px var(--glow); transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; top: -50%; left: -60%;
+      width: 40%; height: 200%; background: rgba(255,255,255,0.15);
+      transform: skewX(-20deg); transition: left 0.5s;
+    }
+    .btn-primary:hover::before { left: 120%; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 45px var(--glow), 0 10px 30px rgba(255,106,0,0.3);
+    }
+    .btn-secondary {
+      padding: 14px 36px; background: transparent; color: var(--light);
+      border: 1.5px solid rgba(255,106,0,0.4); border-radius: 8px;
+      font-family: 'Poppins', sans-serif; font-weight: 600;
+      font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--orange); background: rgba(255,106,0,0.08);
+      transform: translateY(-3px); box-shadow: 0 0 20px rgba(255,106,0,0.2);
+    }
+    .hero-image {
+      position: absolute; right: -40px; top: 50%;
+      transform: translateY(-50%);
+      width: 55%; max-width: 700px; z-index: 1;
+      opacity: 0.9;
+    }
+    .hero-image img {
+      width: 100%; animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 60px rgba(255,106,0,0.3));
+    }
+    @keyframes float {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)}
+    }
+    .hero-stats {
+      position: absolute; bottom: 50px; left: 60px; z-index: 2;
+      display: flex; gap: 48px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 2rem; font-weight: 900; color: var(--orange);
+      text-shadow: 0 0 20px var(--glow); display: block;
+    }
+    .stat-label { font-size: 0.7rem; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ─── BRAND VALUES ─── */
+    .values-bar {
+      background: rgba(255,106,0,0.05);
+      border-top: 1px solid rgba(255,106,0,0.1);
+      border-bottom: 1px solid rgba(255,106,0,0.1);
+      padding: 28px 60px;
+      display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+    }
+    .value-item {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gray);
+      transition: color 0.3s;
+    }
+    .value-item:hover { color: var(--orange); }
+    .value-icon { color: var(--orange); font-size: 1.3rem; }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 100px 60px; }
+    .section-tag {
+      color: var(--orange); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content: ''; width: 30px; height: 2px; background: var(--orange); }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+      line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px;
+    }
+    .section-title span { color: var(--orange); }
+    .section-desc { color: var(--gray); font-size: 1rem; line-height: 1.8; max-width: 560px; }
+
+    /* ─── PRODUCTS ─── */
+    #products { background: var(--darker); }
+    .products-header { text-align: center; margin-bottom: 70px; }
+    .products-header .section-tag { justify-content: center; }
+    .products-header .section-tag::before { display: none; }
+    .products-header .section-desc { margin: 0 auto; }
+
+    .products-filter {
+      display: flex; justify-content: center; gap: 12px;
+      margin-bottom: 50px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 24px; background: transparent;
+      border: 1px solid rgba(255,106,0,0.25); border-radius: 100px;
+      color: var(--gray); font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--orange); border-color: var(--orange);
+      color: #fff; box-shadow: 0 0 20px var(--glow);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; max-width: 1300px; margin: 0 auto;
+    }
+    .product-card {
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border: 1px solid rgba(255,106,0,0.1);
+      border-radius: 16px; overflow: hidden;
+      cursor: pointer; transition: all 0.4s;
+      position: relative; group: true;
+    }
+    .product-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,106,0,0.05) 100%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,106,0,0.4);
+      box-shadow: 0 20px 60px rgba(255,106,0,0.15), 0 0 0 1px rgba(255,106,0,0.1);
+    }
+    .card-image {
+      height: 260px; overflow: hidden;
+      background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .card-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s; display: block;
+    }
+    .product-card:hover .card-image img { transform: scale(1.05); }
+    .card-glow {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+      background: linear-gradient(to top, rgba(255,106,0,0.08), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .product-card:hover .card-glow { opacity: 1; }
+    .card-tag {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--orange); color: #fff;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px;
+      padding: 4px 12px; border-radius: 100px; text-transform: uppercase;
+    }
+    .card-body { padding: 24px 24px 28px; }
+    .card-category {
+      font-size: 0.7rem; color: var(--orange); font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .card-name {
+      font-size: 1.25rem; font-weight: 800; margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 0.85rem; color: var(--gray); line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .card-features {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .feature-pill {
+      padding: 4px 10px; background: rgba(255,106,0,0.08);
+      border: 1px solid rgba(255,106,0,0.2); border-radius: 4px;
+      font-size: 0.7rem; color: rgba(245,245,245,0.7); font-weight: 500;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .card-price {
+      font-size: 1.4rem; font-weight: 900; color: var(--orange);
+    }
+    .card-price span { font-size: 0.75rem; font-weight: 400; color: var(--gray); }
+    .card-btn {
+      padding: 9px 22px; background: var(--orange); color: #fff;
+      border: none; border-radius: 6px; font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 0.78rem; letter-spacing: 1px;
+      cursor: pointer; transition: all 0.3s;
+      box-shadow: 0 0 15px rgba(255,106,0,0.3);
+    }
+    .card-btn:hover {
+      box-shadow: 0 0 30px var(--glow); transform: scale(1.05);
+    }
+
+    /* ─── FEATURES ─── */
+    #features {
+      background: linear-gradient(180deg, var(--darker) 0%, #0f0f0f 100%);
+      position: relative; overflow: hidden;
+    }
+    #features::before {
+      content: ''; position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,106,0,0.08) 0%, transparent 70%);
+    }
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .features-list { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .feature-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 20px; border-radius: 12px; border: 1px solid transparent;
+      transition: all 0.3s; cursor: default;
+    }
+    .feature-item:hover {
+      background: rgba(255,106,0,0.04);
+      border-color: rgba(255,106,0,0.15);
+    }
+    .feature-icon-wrap {
+      width: 50px; height: 50px; min-width: 50px;
+      background: rgba(255,106,0,0.1); border: 1px solid rgba(255,106,0,0.2);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem;
+      transition: all 0.3s;
+    }
+    .feature-item:hover .feature-icon-wrap {
+      background: rgba(255,106,0,0.2);
+      box-shadow: 0 0 20px rgba(255,106,0,0.2);
+    }
+    .feature-text h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .feature-text p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+    .features-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .features-visual img {
+      width: 100%; border-radius: 20px;
+      filter: drop-shadow(0 20px 60px rgba(255,106,0,0.2));
+      animation: float 5s ease-in-out infinite;
+    }
+    .visual-glow {
+      position: absolute; width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,106,0,0.2) 0%, transparent 70%);
+      border-radius: 50%; animation: pulse-glow 3s ease-in-out infinite;
+    }
+    @keyframes pulse-glow { 0%,100%{transform:scale(1);opacity:0.5} 50%{transform:scale(1.3);opacity:1} }
+
+    /* ─── SPECS BANNER ─── */
+    #specs {
+      background: var(--orange);
+      padding: 70px 60px;
+    }
+    .specs-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 40px; text-align: center;
+    }
+    .spec-item {}
+    .spec-num {
+      font-size: 3rem; font-weight: 900; color: #fff;
+      line-height: 1; display: block; margin-bottom: 8px;
+    }
+    .spec-label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.75); letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--darker); }
+    .testimonials-header { text-align: center; margin-bottom: 60px; }
+    .testimonials-header .section-tag { justify-content: center; }
+    .testimonials-header .section-tag::before { display: none; }
+
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .testimonial-card {
+      background: #141414; border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; padding: 28px;
+      transition: all 0.3s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(255,106,0,0.25);
+      box-shadow: 0 10px 40px rgba(255,106,0,0.08);
+      transform: translateY(-4px);
+    }
+    .stars { color: var(--orange); font-size: 1rem; margin-bottom: 16px; }
+    .review-text {
+      font-size: 0.9rem; color: rgba(245,245,245,0.75); line-height: 1.75;
+      margin-bottom: 22px; font-style: italic;
+    }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), #ff4500);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; color: #fff;
+      box-shadow: 0 0 15px rgba(255,106,0,0.3);
+    }
+    .reviewer-name { font-weight: 700; font-size: 0.9rem; }
+    .reviewer-title { font-size: 0.75rem; color: var(--gray); }
+
+    /* ─── CTA ─── */
+    #cta {
+      padding: 120px 60px;
+      background: linear-gradient(180deg, var(--darker) 0%, #0a0a0a 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(255,106,0,0.1) 0%, transparent 70%);
+    }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900;
+      line-height: 1.1; margin-bottom: 24px; letter-spacing: -2px;
+    }
+    .cta-desc {
+      font-size: 1.1rem; color: var(--gray); max-width: 500px;
+      margin: 0 auto 48px; line-height: 1.7;
+    }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid rgba(255,106,0,0.1);
+      padding: 60px 60px 30px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 50px;
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px; text-decoration: none;
+    }
+    .footer-logo svg { width: 32px; height: 32px; filter: drop-shadow(0 0 6px var(--glow)); }
+    .footer-logo svg.feenec-mark {
+      color: var(--orange);
+      filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--glow-soft));
+      animation: logoGlow 2.6s ease-in-out infinite;
+    }
+    .footer-logo span { font-size: 1.4rem; font-weight: 800; color: var(--light); }
+    .footer-logo span em { color: var(--orange); font-style: normal; }
+    .footer-tagline {
+      font-size: 0.85rem; color: var(--gray); line-height: 1.7; max-width: 260px;
+    }
+    .footer-col h5 {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--light); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      color: var(--gray); text-decoration: none; font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--orange); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.8rem; color: var(--gray);
+    }
+    .social-links { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,106,0,0.08); border: 1px solid rgba(255,106,0,0.2);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.3s; color: var(--gray);
+      text-decoration: none; font-size: 0.9rem;
+    }
+    .social-btn:hover {
+      background: var(--orange); border-color: var(--orange);
+      color: #fff; box-shadow: 0 0 15px rgba(255,106,0,0.4);
+    }
+
+    /* ─── CURSOR GLOW ─── */
+    .cursor-glow {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,106,0,0.08) 0%, transparent 70%);
+      position: fixed; pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%); border-radius: 50%;
+      transition: opacity 0.3s;
+    }
+
+    /* ─── PARTICLES ─── */
+    #particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-image { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      nav.scrolled { padding: 12px 24px; }
+      .nav-links { display: none; }
+      section { padding: 80px 24px; }
+      .hero-stats { left: 24px; bottom: 30px; gap: 28px; }
+      .values-bar { gap: 30px; padding: 20px 24px; }
+      .specs-inner { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9998;
+      background: #1a1a1a; border: 1px solid rgba(255,106,0,0.3);
+      padding: 16px 24px; border-radius: 10px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255,106,0,0.1);
+      transform: translateX(120%); transition: transform 0.4s ease;
+      font-size: 0.9rem;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast-icon { color: var(--orange); font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🛒</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg class="feenec-mark" viewBox="0 0 1871.369844 1685.548943" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(-2.504055,1688.815071) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+        <path d="M133 16880 c-40 -13 -79 -59 -95 -113 -17 -57 -17 -803 0 -1116 12
+-226 41 -571 62 -736 5 -44 14 -127 20 -185 15 -148 43 -354 75 -540 8 -47 19
+-110 24 -140 19 -114 81 -448 97 -520 9 -41 24 -113 35 -160 10 -47 25 -114
+33 -150 9 -36 29 -123 45 -195 16 -71 39 -164 49 -205 11 -41 32 -120 47 -175
+14 -55 32 -120 40 -145 7 -25 21 -70 29 -100 67 -238 305 -939 385 -1135 16
+-38 46 -110 66 -160 62 -150 172 -389 278 -600 272 -540 589 -1029 931 -1432
+135 -159 528 -552 656 -654 52 -43 104 -85 115 -96 69 -64 335 -237 488 -317
+122 -63 167 -60 167 10 0 24 -8 38 -27 54 -48 37 -271 259 -416 415 -390 418
+-811 1007 -1119 1565 -126 228 -288 539 -288 553 0 2 -27 60 -59 128 -103 216
+-224 506 -298 709 -81 225 -222 646 -247 742 -8 29 -39 139 -69 243 -54 187
+-133 490 -163 629 -80 366 -151 760 -189 1041 -47 350 -66 525 -63 588 l3 72
+96 -195 c164 -332 393 -721 544 -926 16 -23 37 -52 45 -64 8 -12 49 -67 90
+-122 41 -56 84 -113 95 -128 52 -72 163 -217 176 -230 8 -8 55 -64 104 -123
+152 -184 167 -201 264 -308 216 -238 224 -246 566 -599 583 -601 751 -783
+1119 -1214 163 -191 364 -479 507 -726 195 -335 283 -569 361 -960 30 -147 32
+-588 5 -755 -48 -289 -143 -603 -265 -875 -56 -125 -171 -355 -211 -420 -11
+-19 -24 -42 -27 -50 -36 -80 -321 -512 -443 -670 l-65 -84 -4 -87 c-4 -77 -1
+-93 21 -143 40 -88 51 -95 352 -251 433 -224 1013 -583 1350 -835 695 -520
+1427 -1207 1995 -1875 41 -48 91 -106 111 -129 73 -84 386 -485 438 -561 15
+-22 65 -92 111 -155 173 -239 429 -644 565 -895 27 -49 62 -112 77 -140 29
+-53 219 -433 437 -877 106 -217 137 -272 166 -294 49 -37 108 -42 160 -12 36
+21 49 40 125 194 47 94 117 238 155 319 137 290 374 730 565 1050 156 261 304
+485 515 778 191 267 458 615 571 747 472 548 750 829 1274 1291 41 36 131 112
+200 168 69 56 157 128 195 160 62 51 300 232 395 301 250 178 730 480 990 622
+36 19 88 48 115 64 28 15 125 66 217 114 92 47 187 99 211 117 77 54 120 173
+103 286 -5 34 -26 69 -93 158 -175 233 -383 568 -541 869 -226 434 -365 847
+-411 1226 -22 179 -13 470 20 664 22 131 107 438 139 505 5 11 21 49 36 85 98
+240 293 572 494 840 192 257 234 309 464 570 190 216 448 489 1011 1074 187
+195 223 234 466 511 212 242 464 560 608 770 19 28 47 68 63 90 203 288 396
+616 559 950 l88 180 1 -90 c0 -49 -7 -146 -15 -215 -9 -69 -20 -163 -25 -210
+-10 -88 -37 -267 -65 -425 -9 -49 -22 -128 -30 -175 -27 -168 -71 -385 -110
+-555 -14 -60 -30 -130 -35 -155 -5 -25 -32 -135 -60 -245 -29 -110 -56 -217
+-61 -237 -16 -66 -132 -455 -174 -583 -53 -161 -236 -663 -275 -750 -5 -11
+-43 -101 -85 -200 -73 -171 -313 -665 -391 -805 -312 -562 -668 -1078 -1018
+-1480 -149 -171 -202 -228 -398 -421 -98 -97 -178 -184 -178 -193 0 -19 35
+-56 54 -56 56 0 354 169 505 288 26 20 60 46 75 57 41 29 256 216 352 307 266
+250 583 620 803 938 113 162 363 576 453 750 106 204 181 352 203 405 12 28
+36 79 53 115 164 348 394 974 557 1520 26 86 114 416 149 560 63 256 154 669
+181 815 9 50 23 124 30 165 8 41 17 95 20 120 3 25 12 77 20 115 8 39 21 120
+30 180 8 61 19 139 25 175 5 36 14 106 20 155 6 50 15 126 20 170 6 44 15 130
+20 190 6 61 13 121 15 135 5 28 17 183 41 526 11 169 14 349 12 675 -3 433 -4
+445 -25 484 -24 46 -62 71 -120 81 -78 12 -132 -23 -190 -122 -201 -345 -323
+-537 -472 -744 -108 -151 -277 -371 -346 -451 -22 -25 -49 -57 -59 -70 -143
+-179 -576 -634 -826 -868 -295 -276 -665 -594 -1090 -938 -8 -6 -33 -27 -56
+-45 -22 -18 -94 -73 -159 -123 -65 -49 -152 -117 -194 -151 -42 -33 -134 -105
+-206 -159 -71 -54 -157 -120 -190 -145 -33 -26 -132 -102 -220 -170 -88 -68
+-181 -140 -206 -159 -65 -50 -336 -270 -352 -285 -6 -6 -44 -37 -82 -67 -179
+-142 -533 -481 -689 -659 -527 -601 -776 -1224 -776 -1939 0 -312 46 -642 126
+-901 8 -25 25 -81 38 -125 77 -253 218 -594 382 -925 50 -102 105 -208 122
+-236 16 -28 51 -91 78 -140 55 -103 145 -254 220 -370 29 -45 54 -89 56 -97 2
+-11 -32 -38 -101 -82 -159 -101 -522 -378 -716 -546 -364 -317 -612 -556 -920
+-889 -287 -311 -663 -792 -922 -1180 -229 -342 -299 -455 -497 -795 -48 -82
+-91 -157 -96 -165 -5 -8 -18 -31 -28 -50 -10 -19 -34 -62 -52 -95 -104 -188
+-284 -543 -370 -730 -18 -38 -43 -92 -55 -120 -71 -152 -277 -649 -318 -767
+-11 -30 -25 -20 -40 30 -128 409 -461 1169 -701 1597 -25 44 -48 87 -52 95
+-15 32 -248 426 -311 528 -129 205 -472 703 -601 872 -174 226 -297 377 -407
+499 -33 37 -91 103 -130 146 -238 269 -762 776 -1029 995 -43 36 -98 82 -122
+102 -170 144 -547 429 -666 503 -26 17 -47 37 -48 45 0 8 19 44 43 80 61 93
+158 254 200 330 19 36 48 88 64 115 36 61 182 355 242 485 225 493 393 1057
+437 1470 19 184 14 588 -9 735 -82 509 -271 917 -640 1380 -193 243 -361 413
+-708 716 -120 104 -664 534 -922 729 -142 107 -306 232 -365 278 -59 45 -130
+99 -158 120 -85 62 -733 578 -744 591 -3 4 -59 51 -125 106 -66 54 -163 137
+-215 185 -52 47 -135 120 -185 162 -91 77 -499 477 -635 623 -183 196 -455
+508 -545 626 -41 54 -193 256 -235 314 -86 116 -272 404 -374 578 -151 258
+-157 265 -232 272 -27 2 -63 0 -81 -5z"/>
+        <path d="M9170 9473 c-25 -1 -97 -10 -160 -19 -376 -51 -728 -159 -1088 -331
+-232 -111 -418 -225 -621 -382 -98 -75 -302 -259 -394 -356 -275 -287 -511
+-625 -681 -975 -55 -114 -59 -158 -20 -189 55 -44 71 -35 287 154 9 8 67 55
+129 103 319 250 519 381 833 541 730 375 1605 545 2368 461 183 -20 248 -31
+477 -75 273 -54 672 -184 945 -310 162 -75 344 -169 425 -220 19 -12 78 -48
+130 -80 93 -58 170 -111 354 -247 105 -78 123 -92 262 -209 135 -114 157 -129
+188 -129 34 0 76 41 76 75 0 28 -57 159 -102 238 -15 26 -28 50 -28 53 0 11
+-136 234 -198 324 -317 460 -740 853 -1202 1115 -97 55 -355 185 -367 185 -4
+0 -48 17 -98 39 -164 70 -386 136 -640 190 -173 36 -362 51 -614 49 -119 -1
+-236 -3 -261 -5z"/>
+      </g>
+    </svg>
+    <span>Fennec<em>.</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showToast('Opening store...')">Shop Now</button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="hero-content fade-up">
+    <div class="hero-badge">
+      <span></span> New Collection 2026
+    </div>
+    <h1 class="hero-title">
+      <span class="brand">Fennec</span><span class="dot">.</span><br>
+      Gaming Gear
+    </h1>
+    <p class="hero-subtitle">Agile · Intelligent · Fearless</p>
+    <p class="hero-desc">
+      Engineered for champions. Every product is built with precision,
+      speed, and instinct — so you can dominate every arena.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Explore Products
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+        Learn More
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://lobechat-cloud.d35842305b91be4b48e06ff9a9ad83f5.r2.cloudflarestorage.com/assets/495212/c9a9df24-0a81-4e3c-8e54-f5eb3586d9d6.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=f6ccfc7b3525564c0e473abfda403fe7%2F20260629%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260629T202652Z&X-Amz-Expires=7200&X-Amz-Signature=a9bef6a9c198b0816b7b3c3edc12ddf4b5c5c1fef9f88ce86c8f585c627896f7&X-Amz-SignedHeaders=host&x-id=GetObject" alt="Fennec Hero"/>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="50">0</span>
+      <span class="stat-label">Products</span>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="120">0</span>
+      <span class="stat-label">Countries</span>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="98">0</span>
+      <span class="stat-label">% Satisfaction</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VALUES BAR ─── -->
+<div class="values-bar">
+  <div class="value-item"><span class="value-icon">⚡</span> Speed</div>
+  <div class="value-item"><span class="value-icon">🛡️</span> Protection</div>
+  <div class="value-item"><span class="value-icon">🎯</span> Focus</div>
+  <div class="value-item"><span class="value-icon">🦊</span> Agility</div>
+</div>
+
+<!-- ─── PRODUCTS ─── -->
+<section id="products">
+  <div class="products-header fade-up">
+    <div class="section-tag">Our Arsenal</div>
+    <h2 class="section-title">Built for <span>Dominance</span></h2>
+    <p class="section-desc">Every piece of Fennec gear is engineered with precision and crafted for the competitive edge you need.</p>
+  </div>
+
+  <div class="products-filter fade-up">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('audio', this)">Audio</button>
+    <button class="filter-btn" onclick="filterProducts('gaming', this)">Gaming</button>
+    <button class="filter-btn" onclick="filterProducts('peripherals', this)">Peripherals</button>
+    <button class="filter-btn" onclick="filterProducts('wearable', this)">Wearable</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <!-- Card 1 -->
+    <div class="product-card fade-up" data-cat="audio">
+      <div class="card-image">
+        <img src="images/products/neckband.jpg" alt="Neckband"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Bestseller</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Audio</div>
+        <div class="card-name">Fennec NeckBand Pro</div>
+        <div class="card-desc">Wireless neckband with deep bass and magnetic earbuds. Agile. Intelligent. Fearless.</div>
+        <div class="card-features">
+          <span class="feature-pill">Bluetooth 5.3</span>
+          <span class="feature-pill">24H Battery</span>
+          <span class="feature-pill">Deep Bass</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$79<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('NeckBand Pro')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card fade-up" data-cat="gaming">
+      <div class="card-image">
+        <img src="images/products/controller.jpg" alt="Controller"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">New</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Gaming</div>
+        <div class="card-name">Fennec Controller X</div>
+        <div class="card-desc">Precision engineered gamepad for lightning fast response and instinctive control.</div>
+        <div class="card-features">
+          <span class="feature-pill">Wireless</span>
+          <span class="feature-pill">Haptic Feedback</span>
+          <span class="feature-pill">30H Battery</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$129<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('Controller X')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card fade-up" data-cat="gaming">
+      <div class="card-image">
+        <img src="images/products/chair.jpg" alt="Chair"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Gaming</div>
+        <div class="card-name">Fennec Pro Chair</div>
+        <div class="card-desc">Ergonomic gaming chair built for marathon sessions. Premium leather. Total comfort.</div>
+        <div class="card-features">
+          <span class="feature-pill">Ergonomic</span>
+          <span class="feature-pill">155° Recline</span>
+          <span class="feature-pill">Adjustable</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$349<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('Pro Chair')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card fade-up" data-cat="wearable">
+      <div class="card-image">
+        <img src="images/products/watch.jpg" alt="Watch"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Smart</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Wearable</div>
+        <div class="card-name">Fennec SmartWatch</div>
+        <div class="card-desc">Smart by instinct. Sleek, strong and always ready — water resistant up to 50M.</div>
+        <div class="card-features">
+          <span class="feature-pill">50M Water Res.</span>
+          <span class="feature-pill">Heart Rate</span>
+          <span class="feature-pill">GPS</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$199<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('SmartWatch')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card fade-up" data-cat="peripherals">
+      <div class="card-image">
+        <img src="images/products/keyboard.jpg" alt="Keyboard"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Pro</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Peripherals</div>
+        <div class="card-name">Fennec MechBoard</div>
+        <div class="card-desc">Mechanical keyboard with warm orange backlight, aluminum knob, and custom Fennec keycaps.</div>
+        <div class="card-features">
+          <span class="feature-pill">Mechanical</span>
+          <span class="feature-pill">RGB Orange</span>
+          <span class="feature-pill">Coiled Cable</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$169<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('MechBoard')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card fade-up" data-cat="peripherals">
+      <div class="card-image">
+        <img src="images/products/mouse.jpg" alt="Mouse"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Precision</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Peripherals</div>
+        <div class="card-name">Fennec Predator Mouse</div>
+        <div class="card-desc">26,000 DPI optical sensor. 75g ultra-light. 16.8M RGB. Play with instinct.</div>
+        <div class="card-features">
+          <span class="feature-pill">26K DPI</span>
+          <span class="feature-pill">75g Ultra-Light</span>
+          <span class="feature-pill">16.8M RGB</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$89<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('Predator Mouse')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card fade-up" data-cat="audio">
+      <div class="card-image">
+        <img src="images/products/headset.jpg" alt="Headset"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Wireless</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Audio</div>
+        <div class="card-name">Fennec Vulpex Pro</div>
+        <div class="card-desc">Wireless gaming headset with 50mm drivers, 2.4GHz low latency, and 30+ hours of battery life.</div>
+        <div class="card-features">
+          <span class="feature-pill">50mm Drivers</span>
+          <span class="feature-pill">2.4GHz</span>
+          <span class="feature-pill">30H Battery</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$119<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('Vulpex Pro')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card fade-up" data-cat="peripherals">
+      <div class="card-image">
+        <img src="images/products/mousepad.jpg" alt="Mousepad"/>
+        <div class="card-glow"></div>
+        <span class="card-tag">Essential</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Peripherals</div>
+        <div class="card-name">Fennec Strike Pad</div>
+        <div class="card-desc">Stitched-edge gaming mousepad with smooth control surface. Speed. Protection. Focus. Agility.</div>
+        <div class="card-features">
+          <span class="feature-pill">Stitched Edges</span>
+          <span class="feature-pill">Non-Slip Base</span>
+          <span class="feature-pill">Smooth Glide</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$24<span> USD</span></div>
+          <button class="card-btn" onclick="addToCart('Strike Pad')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="features">
+  <div class="features-grid">
+    <div>
+      <div class="section-tag fade-up">Why Fennec</div>
+      <h2 class="section-title fade-up">
+        Engineered for <span>Victory</span>
+      </h2>
+      <p class="section-desc fade-up">
+        Every detail of Fennec gear is crafted with the same instinct
+        and precision that defines a true champion.
+      </p>
+      <div class="features-list">
+        <div class="feature-item fade-up">
+          <div class="feature-icon-wrap">⚡</div>
+          <div class="feature-text">
+            <h4>Lightning Speed</h4>
+            <p>Built for rapid response and millisecond precision — because every frame counts.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up">
+          <div class="feature-icon-wrap">🎯</div>
+          <div class="feature-text">
+            <h4>Pinpoint Precision</h4>
+            <p>Engineered for accuracy and total control. Hit your target every single time.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up">
+          <div class="feature-icon-wrap">🛡️</div>
+          <div class="feature-text">
+            <h4>Built to Last</h4>
+            <p>Premium materials and high-durability construction for gear that keeps up with you.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up">
+          <div class="feature-icon-wrap">🦊</div>
+          <div class="feature-text">
+            <h4>Agile Design</h4>
+            <p>Inspired by speed, agility, and focus — designed for instinct, built to adapt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="features-visual fade-up">
+      <div class="visual-glow"></div>
+      <img src="https://lobechat-cloud.d35842305b91be4b48e06ff9a9ad83f5.r2.cloudflarestorage.com/assets/495212/a000cde1-fa67-48b6-96c1-ea26b3e1e55d.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=f6ccfc7b3525564c0e473abfda403fe7%2F20260629%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260629T202653Z&X-Amz-Expires=7200&X-Amz-Signature=f25c762716c175a4836b2004ba39214ab260a33a8accd86615664a0d16959fc7&X-Amz-SignedHeaders=host&x-id=GetObject" alt="Gaming Gear"/>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SPECS BANNER ─── -->
+<section id="specs" style="padding:70px 60px;">
+  <div class="specs-inner">
+    <div class="spec-item fade-up">
+      <span class="spec-num" data-target="26000">0</span>
+      <span class="spec-label">Max DPI</span>
+    </div>
+    <div class="spec-item fade-up">
+      <span class="spec-num" data-target="155">0</span>
+      <span class="spec-label">Chair Recline °</span>
+    </div>
+    <div class="spec-item fade-up">
+      <span class="spec-num" data-target="50">0</span>
+      <span class="spec-label">M Water Resistance</span>
+    </div>
+    <div class="spec-item fade-up">
+      <span class="spec-num" data-target="80">0</span>
+      <span class="spec-label">M Switch Lifecycle</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="testimonials-header fade-up">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">Gamers <span>Trust Fennec</span></h2>
+    <p class="section-desc" style="margin:0 auto;">Real feedback from real champions who chose Fennec.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The NeckBand Pro is insane. The sound quality and battery life are unmatched. My go-to for every session."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Ahmed K.</div>
+          <div class="reviewer-title">Pro Streamer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The Predator Mouse changed my gameplay completely. 26K DPI and 75g — it feels like an extension of my hand."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div>
+          <div class="reviewer-name">Sara M.</div>
+          <div class="reviewer-title">Esports Athlete</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Fennec Pro Chair for 12-hour sessions — I don't feel a thing. Premium quality, built for real gamers."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">R</div>
+        <div>
+          <div class="reviewer-name">Rami T.</div>
+          <div class="reviewer-title">Content Creator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="cta-content fade-up">
+    <h2 class="cta-title">Ready to <span style="color:var(--orange)">Dominate</span>?</h2>
+    <p class="cta-desc">Join thousands of gamers who trust Fennec gear to deliver peak performance every time.</p>
+    <div class="cta-buttons">
+      <button class="btn-primary" onclick="showToast('🎉 Welcome to Fennec!')">Shop the Collection</button>
+      <button class="btn-secondary" onclick="showToast('📧 Newsletter subscribed!')">Get Updates</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <svg class="feenec-mark" viewBox="0 0 1871.369844 1685.548943" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(-2.504055,1688.815071) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+            <path d="M133 16880 c-40 -13 -79 -59 -95 -113 -17 -57 -17 -803 0 -1116 12
+-226 41 -571 62 -736 5 -44 14 -127 20 -185 15 -148 43 -354 75 -540 8 -47 19
+-110 24 -140 19 -114 81 -448 97 -520 9 -41 24 -113 35 -160 10 -47 25 -114
+33 -150 9 -36 29 -123 45 -195 16 -71 39 -164 49 -205 11 -41 32 -120 47 -175
+14 -55 32 -120 40 -145 7 -25 21 -70 29 -100 67 -238 305 -939 385 -1135 16
+-38 46 -110 66 -160 62 -150 172 -389 278 -600 272 -540 589 -1029 931 -1432
+135 -159 528 -552 656 -654 52 -43 104 -85 115 -96 69 -64 335 -237 488 -317
+122 -63 167 -60 167 10 0 24 -8 38 -27 54 -48 37 -271 259 -416 415 -390 418
+-811 1007 -1119 1565 -126 228 -288 539 -288 553 0 2 -27 60 -59 128 -103 216
+-224 506 -298 709 -81 225 -222 646 -247 742 -8 29 -39 139 -69 243 -54 187
+-133 490 -163 629 -80 366 -151 760 -189 1041 -47 350 -66 525 -63 588 l3 72
+96 -195 c164 -332 393 -721 544 -926 16 -23 37 -52 45 -64 8 -12 49 -67 90
+-122 41 -56 84 -113 95 -128 52 -72 163 -217 176 -230 8 -8 55 -64 104 -123
+152 -184 167 -201 264 -308 216 -238 224 -246 566 -599 583 -601 751 -783
+1119 -1214 163 -191 364 -479 507 -726 195 -335 283 -569 361 -960 30 -147 32
+-588 5 -755 -48 -289 -143 -603 -265 -875 -56 -125 -171 -355 -211 -420 -11
+-19 -24 -42 -27 -50 -36 -80 -321 -512 -443 -670 l-65 -84 -4 -87 c-4 -77 -1
+-93 21 -143 40 -88 51 -95 352 -251 433 -224 1013 -583 1350 -835 695 -520
+1427 -1207 1995 -1875 41 -48 91 -106 111 -129 73 -84 386 -485 438 -561 15
+-22 65 -92 111 -155 173 -239 429 -644 565 -895 27 -49 62 -112 77 -140 29
+-53 219 -433 437 -877 106 -217 137 -272 166 -294 49 -37 108 -42 160 -12 36
+21 49 40 125 194 47 94 117 238 155 319 137 290 374 730 565 1050 156 261 304
+485 515 778 191 267 458 615 571 747 472 548 750 829 1274 1291 41 36 131 112
+200 168 69 56 157 128 195 160 62 51 300 232 395 301 250 178 730 480 990 622
+36 19 88 48 115 64 28 15 125 66 217 114 92 47 187 99 211 117 77 54 120 173
+103 286 -5 34 -26 69 -93 158 -175 233 -383 568 -541 869 -226 434 -365 847
+-411 1226 -22 179 -13 470 20 664 22 131 107 438 139 505 5 11 21 49 36 85 98
+240 293 572 494 840 192 257 234 309 464 570 190 216 448 489 1011 1074 187
+195 223 234 466 511 212 242 464 560 608 770 19 28 47 68 63 90 203 288 396
+616 559 950 l88 180 1 -90 c0 -49 -7 -146 -15 -215 -9 -69 -20 -163 -25 -210
+-10 -88 -37 -267 -65 -425 -9 -49 -22 -128 -30 -175 -27 -168 -71 -385 -110
+-555 -14 -60 -30 -130 -35 -155 -5 -25 -32 -135 -60 -245 -29 -110 -56 -217
+-61 -237 -16 -66 -132 -455 -174 -583 -53 -161 -236 -663 -275 -750 -5 -11
+-43 -101 -85 -200 -73 -171 -313 -665 -391 -805 -312 -562 -668 -1078 -1018
+-1480 -149 -171 -202 -228 -398 -421 -98 -97 -178 -184 -178 -193 0 -19 35
+-56 54 -56 56 0 354 169 505 288 26 20 60 46 75 57 41 29 256 216 352 307 266
+250 583 620 803 938 113 162 363 576 453 750 106 204 181 352 203 405 12 28
+36 79 53 115 164 348 394 974 557 1520 26 86 114 416 149 560 63 256 154 669
+181 815 9 50 23 124 30 165 8 41 17 95 20 120 3 25 12 77 20 115 8 39 21 120
+30 180 8 61 19 139 25 175 5 36 14 106 20 155 6 50 15 126 20 170 6 44 15 130
+20 190 6 61 13 121 15 135 5 28 17 183 41 526 11 169 14 349 12 675 -3 433 -4
+445 -25 484 -24 46 -62 71 -120 81 -78 12 -132 -23 -190 -122 -201 -345 -323
+-537 -472 -744 -108 -151 -277 -371 -346 -451 -22 -25 -49 -57 -59 -70 -143
+-179 -576 -634 -826 -868 -295 -276 -665 -594 -1090 -938 -8 -6 -33 -27 -56
+-45 -22 -18 -94 -73 -159 -123 -65 -49 -152 -117 -194 -151 -42 -33 -134 -105
+-206 -159 -71 -54 -157 -120 -190 -145 -33 -26 -132 -102 -220 -170 -88 -68
+-181 -140 -206 -159 -65 -50 -336 -270 -352 -285 -6 -6 -44 -37 -82 -67 -179
+-142 -533 -481 -689 -659 -527 -601 -776 -1224 -776 -1939 0 -312 46 -642 126
+-901 8 -25 25 -81 38 -125 77 -253 218 -594 382 -925 50 -102 105 -208 122
+-236 16 -28 51 -91 78 -140 55 -103 145 -254 220 -370 29 -45 54 -89 56 -97 2
+-11 -32 -38 -101 -82 -159 -101 -522 -378 -716 -546 -364 -317 -612 -556 -920
+-889 -287 -311 -663 -792 -922 -1180 -229 -342 -299 -455 -497 -795 -48 -82
+-91 -157 -96 -165 -5 -8 -18 -31 -28 -50 -10 -19 -34 -62 -52 -95 -104 -188
+-284 -543 -370 -730 -18 -38 -43 -92 -55 -120 -71 -152 -277 -649 -318 -767
+-11 -30 -25 -20 -40 30 -128 409 -461 1169 -701 1597 -25 44 -48 87 -52 95
+-15 32 -248 426 -311 528 -129 205 -472 703 -601 872 -174 226 -297 377 -407
+499 -33 37 -91 103 -130 146 -238 269 -762 776 -1029 995 -43 36 -98 82 -122
+102 -170 144 -547 429 -666 503 -26 17 -47 37 -48 45 0 8 19 44 43 80 61 93
+158 254 200 330 19 36 48 88 64 115 36 61 182 355 242 485 225 493 393 1057
+437 1470 19 184 14 588 -9 735 -82 509 -271 917 -640 1380 -193 243 -361 413
+-708 716 -120 104 -664 534 -922 729 -142 107 -306 232 -365 278 -59 45 -130
+99 -158 120 -85 62 -733 578 -744 591 -3 4 -59 51 -125 106 -66 54 -163 137
+-215 185 -52 47 -135 120 -185 162 -91 77 -499 477 -635 623 -183 196 -455
+508 -545 626 -41 54 -193 256 -235 314 -86 116 -272 404 -374 578 -151 258
+-157 265 -232 272 -27 2 -63 0 -81 -5z"/>
+            <path d="M9170 9473 c-25 -1 -97 -10 -160 -19 -376 -51 -728 -159 -1088 -331
+-232 -111 -418 -225 -621 -382 -98 -75 -302 -259 -394 -356 -275 -287 -511
+-625 -681 -975 -55 -114 -59 -158 -20 -189 55 -44 71 -35 287 154 9 8 67 55
+129 103 319 250 519 381 833 541 730 375 1605 545 2368 461 183 -20 248 -31
+477 -75 273 -54 672 -184 945 -310 162 -75 344 -169 425 -220 19 -12 78 -48
+130 -80 93 -58 170 -111 354 -247 105 -78 123 -92 262 -209 135 -114 157 -129
+188 -129 34 0 76 41 76 75 0 28 -57 159 -102 238 -15 26 -28 50 -28 53 0 11
+-136 234 -198 324 -317 460 -740 853 -1202 1115 -97 55 -355 185 -367 185 -4
+0 -48 17 -98 39 -164 70 -386 136 -640 190 -173 36 -362 51 -614 49 -119 -1
+-236 -3 -261 -5z"/>
+          </g>
+        </svg>
+        <span>Fennec<em>.</em></span>
+      </a>
+      <p class="footer-tagline">Agile. Intelligent. Fearless.<br/>Premium gaming gear built for those who play to win.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#">Audio</a></li>
+        <li><a href="#">Gaming</a></li>
+        <li><a href="#">Peripherals</a></li>
+        <li><a href="#">Wearables</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fennec. All rights reserved.</span>
+    <div class="social-links">
+      <a class="social-btn" href="#">𝕏</a>
+      <a class="social-btn" href="#">in</a>
+      <a class="social-btn" href="#">📷</a>
+      <a class="social-btn" href="#">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Cursor Glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // ── Navbar Scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Counter Animation
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current).toLocaleString() + (el.closest('.spec-item') ? '' : '+');
+    }, 16);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+  // ── Toast
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+  function addToCart(name) { showToast(`✅ ${name} added to cart!`); }
+
+  // ── Product Filter
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const show = cat === 'all' || card.getAttribute('data-cat') === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // ── Particles Canvas
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const particles = Array.from({length: 60}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: (Math.random() - 0.5) * 0.3,
+    opacity: Math.random() * 0.4 + 0.1,
+  }));
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,106,0,${p.opacity})`;
+      ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+</script>
+</body>
+</html>
